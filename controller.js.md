@@ -74,9 +74,31 @@ Controller.prototype.showCompleted = function () {
 };
 ```
 
+Fonction permettant d'ajouter un nouvel item à la liste avec un nom comme argument.
 ``` JS
+Controller.prototype.addItem = function (title) {
+	var self = this;
+
+	if (title.trim() === '') {
+		return;
+	}
+
+	self.model.create(title, function () {
+		self.view.render('clearNewTodo');
+		self._filter(true);
+	});
+};
 ```
+
+Fonctions permettant la gestion de la modification d'items. 
+
 ``` JS
+Controller.prototype.editItem = function (id) {
+	var self = this;
+	self.model.read(id, function (data) {
+		self.view.render('editItem', {id: id, title: data[0].title});
+	});
+};
 ```
 ``` JS
 ```
