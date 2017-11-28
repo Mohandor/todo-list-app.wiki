@@ -27,7 +27,7 @@ npm install
     * base.css
     * base.js
   * .DS_Store
-* test
+* [test](https://github.com/Mohandor/todo-list-app/wiki/Tests)
   * ControllerSpec.js
   * SpecRunner.html
 * .DS_Store
