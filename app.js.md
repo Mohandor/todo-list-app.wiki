@@ -1,4 +1,4 @@
-Ce fichier lance l'application en créant une nouvelle todo list en passant son nom comme argument et qui créait les éléments nécessaires au fonctionnement de l'application (storage, model, template, view et controller).
+Ce fichier lance l'application en créant une fonction de création pour une todo list en passant son nom comme argument. Cette fonction créait les éléments nécessaires au fonctionnement de l'application (storage, model, template, view et controller).
 
 ``` JS
 function Todo(name) {
