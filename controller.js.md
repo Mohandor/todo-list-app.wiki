@@ -1,6 +1,6 @@
 Le controller permet de faire le lien entre le model et la view. 
 
-Dans un premier temps on créait notre controller en passant le modal et la view comme argument. Ensuite on bind différent events pour lesquels on va présenter les fonctions plus bas.
+Dans un premier temps on créait notre controller en passant le model et la view comme argument. Ensuite on bind différent events pour lesquels on va présenter les fonctions plus bas.
 
 ``` JS
 function Controller(model, view) {
