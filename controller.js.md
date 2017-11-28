@@ -50,7 +50,7 @@ Controller.prototype.setView = function (locationHash) {
 };
 ```
 
-Fonction permettant de prendre tous les items de la todo list et le afficher dans la page.
+Fonctions permettant de prendre tous les items de la todo list et le afficher dans la page. Il y a aussi une version `showActive `pour les items actifs et `showCompleted `pour les items complétés.
 ``` JS
 	Controller.prototype.showAll = function () {
 		var self = this;
@@ -59,8 +59,6 @@ Fonction permettant de prendre tous les items de la todo list et le afficher dan
 		});
 	};
 
-```
-
 Controller.prototype.showActive = function () {
 	var self = this;
 	self.model.read({ completed: false }, function (data) {
@@ -68,8 +66,14 @@ Controller.prototype.showActive = function () {
 	});
 };
 
-``` JS
+Controller.prototype.showCompleted = function () {
+	var self = this;
+	self.model.read({ completed: true }, function (data) {
+		self.view.render('showEntries', data);
+	});
+};
 ```
+
 ``` JS
 ```
 ``` JS
