@@ -15,7 +15,7 @@ npm install
 * js
   * [app.js](https://github.com/Mohandor/todo-list-app/wiki/app.js)
   * [controller.js](https://github.com/Mohandor/todo-list-app/wiki/controller.js)
-  * [helper.js(https://github.com/Mohandor/todo-list-app/wiki/helper.js)
+  * [helper.js](https://github.com/Mohandor/todo-list-app/wiki/helper.js)
   * [model.js](https://github.com/Mohandor/todo-list-app/wiki/model.js)
   * [store.js](https://github.com/Mohandor/todo-list-app/wiki/store.js)
   * [template.js](https://github.com/Mohandor/todo-list-app/wiki/template.js)
