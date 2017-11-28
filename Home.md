@@ -13,7 +13,7 @@ npm install
 
 ## Structure
 * js
-  * app.js
+  * [app.js](https://github.com/Mohandor/todo-list-app/wiki/app.js)
   * controller.js
   * helper.js
   * model.js
