@@ -90,7 +90,7 @@ Controller.prototype.addItem = function (title) {
 };
 ```
 
-Fonctions permettant la gestion de la modification d'items. 
+Fonctions permettant la gestion de la modification d'items. La première lance la modification, la seconde la réalise et la troisième gère l'annulation.
 
 ``` JS
 Controller.prototype.editItem = function (id) {
@@ -99,6 +99,93 @@ Controller.prototype.editItem = function (id) {
 		self.view.render('editItem', {id: id, title: data[0].title});
 	});
 };
+
+Controller.prototype.editItemSave = function (id, title) {
+	var self = this;
+
+	while (title[0] === " ") {
+		title = title.slice(1);
+	}
+
+	while (title[title.length-1] === " ") {
+		title = title.slice(0, -1);
+	}
+
+	if (title.length !== 0) {
+		self.model.update(id, {title: title}, function () {
+			self.view.render('editItemDone', {id: id, title: title});
+		});
+	} else {
+		self.removeItem(id);
+	}
+};
+
+Controller.prototype.editItemCancel = function (id) {
+	var self = this;
+	self.model.read(id, function (data) {
+		self.view.render('editItemDone', {id: id, title: data[0].title});
+	});
+};
 ```
+
+Les deux fonctions permettant de supprimer des items de la liste, la première n'importe lequel avec un id et la second tous les items complétés.
 ``` JS
+Controller.prototype.removeItem = function (id) {
+	var self = this;
+	var items;
+	self.model.read(function(data) {
+		items = data;
+	});
+
+	items.forEach(function(item) {
+		if (item.id === id) {
+			console.log("Element with ID: " + id + " has been removed.");
+		}
+	});
+
+	self.model.remove(id, function () {
+		self.view.render('removeItem', id);
+	});
+
+	self._filter();
+};
+
+Controller.prototype.removeCompletedItems = function () {
+	var self = this;
+	self.model.read({ completed: true }, function (data) {
+		data.forEach(function (item) {
+			self.removeItem(item.id);
+		});
+	});
+
+	self._filter();
+};
+```
+
+Fonctions permettant de changer les items en complété, la première un item avec un id et la seconde tous les items qui ne le sont pas déjà.
+``` JS
+Controller.prototype.toggleComplete = function (id, completed, silent) {
+	var self = this;
+	self.model.update(id, { completed: completed }, function () {
+		self.view.render('elementComplete', {
+			id: id,
+			completed: completed
+		});
+	});
+
+	if (!silent) {
+		self._filter();
+	}
+};
+
+Controller.prototype.toggleAll = function (completed) {
+	var self = this;
+	self.model.read({ completed: !completed }, function (data) {
+		data.forEach(function (item) {
+			self.toggleComplete(item.id, completed, true);
+		});
+	});
+
+	self._filter();
+};
 ```
