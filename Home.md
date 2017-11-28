@@ -13,7 +13,7 @@ npm install
 
 ## Structure
 * js
-  * [app.js](https://github.com/Mohandor/todo-list-app/blob/master/license.md)
+  * [app.js](https://github.com/Mohandor/todo-list-app/bl/license.md)
   * controller.js
   * helper.js
   * model.js
@@ -46,5 +46,5 @@ npm install
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
+This project is licensed under the MIT License - see the [LICENSE.md](https://github.com/Mohandor/todo-list-app/blob/master/license.md) file for details
 
