@@ -1,4 +1,4 @@
-Ce fichier lance l'application en créant une fonction de création pour une todo list en passant son nom comme argument. Cette fonction créait les éléments nécessaires au fonctionnement de l'application ([storage](https://github.com/Mohandor/todo-list-app/wiki/storage.js), [model](https://github.com/Mohandor/todo-list-app/wiki/model.js), [template](https://github.com/Mohandor/todo-list-app/wiki/template.js), [view](https://github.com/Mohandor/todo-list-app/wiki/view.js)et [controller](https://github.com/Mohandor/todo-list-app/wiki/controller.js)).
+Ce fichier lance l'application en créant une fonction de création pour une todo list en passant son nom comme argument. Cette fonction créait les éléments nécessaires au fonctionnement de l'application ([storage](https://github.com/Mohandor/todo-list-app/wiki/storage.js), [model](https://github.com/Mohandor/todo-list-app/wiki/model.js), [template](https://github.com/Mohandor/todo-list-app/wiki/template.js), [view](https://github.com/Mohandor/todo-list-app/wiki/view.js) et [controller](https://github.com/Mohandor/todo-list-app/wiki/controller.js)).
 
 ``` JS
 function Todo(name) {
