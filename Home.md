@@ -21,17 +21,11 @@ npm install
   * [template.js](https://github.com/Mohandor/todo-list-app/wiki/template.js)
   * [view.js](https://github.com/Mohandor/todo-list-app/wiki/view.js)
 * node_modules
-  * todomvc-app-css
-    * index.css
-  * todomvc-common
-    * base.css
-    * base.js
-  * .DS_Store
+  * ...
 * [test](https://github.com/Mohandor/todo-list-app/wiki/Tests)
   * ControllerSpec.js
   * SpecRunner.html
-* .DS_Store
-* .gitignore
+* ...
 * index.html
 * license.md
 * package.json
